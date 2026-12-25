@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>코쿠시보 · 흑사모 | 푸디엘 (Pudiel) · 박쥐 특수편대</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #8b1a1a;
+            --deep-crimson: #4a0e0e;
+            --purple: #4a1a6b;
+            --gold: #d4af37;
+            --moon: #e8d5c4;
+            --dark: #0a0a12;
+            --darker: #050508;
+            --text: #e8e0f0;
+            --accent: #c77dff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(5,5,8,0.3), rgba(5,5,8,0.85)), url('imagine_images/589c04a3-2473-4dfc-907b-409618ea7f87.jpg') center/cover no-repeat;
+            color: white;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--darker), transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 30px rgba(139, 26, 26, 0.8);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(199, 125, 255, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, var(--crimson), var(--accent));
+            margin: 0.8rem auto 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(74, 26, 107, 0.3), rgba(10, 10, 18, 0.8));
+            border: 1px solid rgba(199, 125, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 26, 26, 0.3);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p, .card li {
+            color: #d0c8e0;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .card li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Story */
+        .story-block {
+            background: rgba(10, 10, 18, 0.6);
+            border-left: 4px solid var(--crimson);
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .story-block h3 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--dark);
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(199, 125, 255, 0.1);
+        }
+
+        .moon-accent {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--crimson);
+            border-radius: 50%;
+            margin: 0 8px;
+            box-shadow: 0 0 10px var(--crimson);
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 1rem;
+            }
+            .hero {
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>코쿠시보</h1>
+            <div class="subtitle">黒こく死し牟ぼう｜Kokushibo</div>
+            <p class="tagline">268 푸디엘 (Pudiel) · 구미호 76번째 (684꼬리)<br>박쥐 특수편대 · 월영의 육안 검사</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#profile">프로필</a></li>
+            <li><a href="#appearance">외형 & 성격</a></li>
+            <li><a href="#abilities">능력</a></li>
+            <li><a href="#relations">관계</a></li>
+            <li><a href="#story">이야기</a></li>
+            <li><a href="#gallery">갤러리</a></li>
+        </ul>
+    </nav>
+
+    <section id="profile">
+        <h2>기본 프로필</h2>
+        <div class="profile-grid">
+            <div class="card">
+                <h3>기본 정보</h3>
+                <ul>
+                    <li>이름: 푸디엘 (Pudiel)</li>
+                    <li>성별: 남성</li>
+                    <li>나이: 25세 (동안 · 외모 12세)</li>
+                    <li>소속: 박쥐 특수편대 (Night-Bat Special Squadron)</li>
+                    <li>역할: 월영(月影) 육안 검사</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>종족 & 신체</h3>
+                <ul>
+                    <li>종족: 흑은강철전술룡족 × 구미호 9꼬리</li>
+                    <li>키: 160cm / 체중: 52kg</li>
+                    <li>체지방률: 9% (BMI 20.3)</li>
+                    <li>박쥐 날개폭: 7.4m</li>
+                    <li>꼬리: 9개 (자줏빛·진홍빛·달금빛)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>눈과 특징</h3>
+                <ul>
+                    <li>육안(六眼): 상·중·하 대칭 3쌍</li>
+                    <li>발광 골든 앰버 · 크림슨 바이올렛</li>
+                    <li>상탈 · 밀착 전술 수영복 하의</li>
+                    <li>자줏빛 기하학 무늬 후드 망토</li>
+                    <li>황동 고글 · 발가락 은반지</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="appearance">
+        <h2>외형 & 성격</h2>
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <p>붉은 보름달이 떠오른 대나무 툇마루에 조용히 앉아 밤바람을 듣는 고요한 고수. 위엄 있는 여섯 눈과 자줏빛·진홍빛·달금빛 아홉 꼬리를 지녔지만, 막상 말을 걸면 나긋나긋한 존댓말로 차를 건네는 다정한 선배다.</p>
+            <p style="margin-top: 1rem;">한 치의 흐트러짐 없이 벼려진 검을 늘 툇마루 곁에 두고 달빛 아래에서 수련한다. 차분하고 고요한 미소가 특징이다.</p>
+            <p style="margin-top: 1rem; color: var(--gold);">모티프: 붉은 보름달 · 여섯 눈 · 달빛 검격의 오리지널 재해석</p>
+        </div>
+    </section>
+
+    <section id="abilities">
+        <h2>능력 및 전투</h2>
+        <div class="profile-grid">
+            <div class="card">
+                <h3>월영의 검 · 초승달 일섬</h3>
+                <p>Lunar Crescent Draw<br>검신을 뽑는 순간 보라빛과 금빛 초승달 잔상이 겹겹이 번지며 넓은 궤적을 벤다.</p>
+            </div>
+            <div class="card">
+                <h3>육안 명경</h3>
+                <p>Six-Eye Mirror<br>대칭으로 자리 잡은 여섯 눈으로 사방 360도의 기척과 꽃잎 하나의 흔들림까지 동시에 읽는다.</p>
+            </div>
+            <div class="card">
+                <h3>홍월 은신 활강</h3>
+                <p>Crimson Moon Glide<br>보름달 그림자 속으로 7.4m 박쥐 날개를 숨겨 소리 없이 이동한다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="relations">
+        <h2>관계</h2>
+        <div class="profile-grid">
+            <div class="card">
+                <h3>266 추디엘</h3>
+                <p>질주의 호흡<br>정반대 성격의 시끌벅적한 후배. 푸디엘이 말없이 등나무 꽃잎을 가르는 궤적을 보고 추디엘이 감탄하곤 한다.</p>
+            </div>
+            <div class="card">
+                <h3>249 누네엘</h3>
+                <p>백안 감시관<br>서로 눈이 많아 밤하늘 보초 설 때 말없이도 완벽하게 호흡이 맞는 조용한 콤비.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="story">
+        <h2>붉은 보름달의 툇마루</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--accent);">268 푸디엘 · 박쥐 특수편대 · 상/중/하/외전</p>
+
+        <div class="story-block">
+            <h3>상 — 매화 꽃잎이 멎는 순간</h3>
+            <p>안개 낀 대나무 숲 너머, 거대한 붉은 보름달이 툇마루를 물들였다. 268 푸디엘은 보라빛 기하학 무늬가 새겨진 후드 망토를 걸친 채 칼자루에서 손을 떼고 앉아 있었다. 대칭으로 빛나는 여섯 개의 금·자줏빛 눈동자가 허공을 떠도는 꽃잎 하나의 궤적까지 잔잔히 담아냈다. 구미호 소대 76번째, 누적 684꼬리를 장식하는 월영의 검사가 눈을 뜬 밤이었다.</p>
+        </div>
+
+        <div class="story-block">
+            <h3>중 — 달빛을 쪼갠 한 번의 발도</h3>
+            <p>자정을 넘긴 경계선, 적의 소음 무인 편대가 숲 상공을 스치며 침입했다. 푸디엘이 툇마루에서 가볍게 일어서자 자줏빛·진홍빛·달금빛 아홉 꼬리가 둥근 달무리처럼 번졌다. [육안 명경]으로 모든 각도를 한눈에 읽은 순간, 곁에 두었던 총검도가 한 뼘만 뽑혔다가 다시 닫혔다. [월영의 검 · 초승달 일섬]! 보라빛과 금빛 초승달 잔상이 허공에 일곱 겹으로 피어올라, 소리조차 남기지 않고 위협 표적 전부를 베어 넘겼다.</p>
+        </div>
+
+        <div class="story-block">
+            <h3>하 — 칼을 거둔 뒤의 고요한 인사</h3>
+            <p>바람에 실려 내려온 매화 꽃잎이 푸디엘의 발가락 은반지 위에 사뿐히 앉았다. 저 멀리서 놀라 뛰어온 266 추디엘이 "방금 뭐였어요?!" 하고 외치자, 푸디엘은 조용히 눈웃음 지으며 답했다. "달빛이 조금 밝았을 뿐입니다."</p>
+        </div>
+
+        <div class="story-block">
+            <h3>외전 1 — 누네엘과의 보초 교대</h3>
+            <p>새벽 두 시, 249 누네엘이 벽난로에서 데워 온 꿀우유를 두 잔 들고 툇마루에 찾아왔다. 눈이 많은 두 대원은 긴 말 없이도 달이 기우는 내내 편안한 침묵을 나눴다.</p>
+        </div>
+
+        <div class="story-block">
+            <h3>외전 2 — 여섯 눈의 반달 웃음</h3>
+            <p>어린 동기들이 "무서워 보이지 않냐"고 장난스럽게 묻자, 푸디엘은 여섯 개의 눈을 동시에 반달 모양으로 접어 보였다. 그날 이후 편대에서 그는 가장 무섭고도 가장 다정한 선배로 불리게 됐다.</p>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>갤러리</h2>
+        <div class="gallery">
+            <img src="highly-detailed-digital-art-1.jpg" alt="붉은 보름달 아래 툇마루">
+            <img src="anthro-dragon-fox-hybrid-young-2.jpg" alt="육안 클로즈업">
+            <img src="full-body-view-3.jpg" alt="월영의 검">
+        </div>
+    </section>
+
+    <footer>
+        <div class="moon-accent"></div>
+        코쿠시보 · 푸디엘 (Pudiel) · 박쥐 특수편대
+        <div class="moon-accent"></div>
+        <p style="margin-top: 1rem;">붉은 보름달의 여섯 눈과 684번째 꼬리</p>
+    </footer>
+</body>
+</html>
